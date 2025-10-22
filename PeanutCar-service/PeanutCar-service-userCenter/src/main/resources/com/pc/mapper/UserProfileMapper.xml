@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.pc.mapper.UserProfileMapper">
+
+    <!-- 根据 userId 查询用户资料 -->
+    <select id="selectByUserId" parameterType="long" resultType="com.pc.domain.UserProfile">
+        SELECT user_id, real_name, email, avatar, city, update_time
+        FROM user_profile
+        WHERE user_id = #{userId}
+    </select>
+
+    <!-- 更新用户资料，只更新非空字段 -->
+    <update id="updateUserProfile" parameterType="com.pc.domain.UserProfile">
+        UPDATE user_profile
+        <set>
+            <if test="realName != null">real_name = #{realName},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="city != null">city = #{city},</if>
+            update_time = NOW()
+        </set>
+        WHERE user_id = #{userId}
+    </update>
+</mapper>

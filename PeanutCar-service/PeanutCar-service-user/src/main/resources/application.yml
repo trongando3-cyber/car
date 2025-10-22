@@ -1,0 +1,37 @@
+server:
+  port: 10020
+spring:
+
+  application:
+    name: service-user #服务名
+  cloud: #注册到Nacos
+    nacos:
+      discovery:
+        server-addr: 192.168.18.1:8848
+  #    alibaba:
+  #      seata:
+  #        tx-service-group: fsp_tx_group #这里和file.conf中事务组名一样
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/car_user_db?serverTimezone=UTC
+    username: root
+    password: 123456
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+  data:
+    redis:
+      host: localhost
+      password: 123456
+      port: 6379
+      database: 0
+#seata:
+#  enableAutoDataSourceProxy: false #关闭DataSource代理的自动配置，我们要手动配置
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath*:com/pc/mapper/*Mapper.xml
