@@ -7,7 +7,7 @@ import org.apache.ibatis.annotations.Param;
 @Mapper
 public interface UserProfileMapper {
 
-    int updateUserProfile(UserProfile profile);
+    UserProfile findByUsername(String username);
 
-    UserProfile selectByUserId(@Param("userId") Long userId);
+    int updateByUsername(UserProfile profile);
 }

@@ -13,6 +13,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>PeanutCar-pojo-userCenter</module>
+        <module>PeanutCar-pojo-user</module>
     </modules>
 
     <properties>

@@ -7,4 +7,13 @@ public interface LoginService {
 
     void register(UserAccount userAccount);
 
+
+
+
+    //新增
+    UserAccount getUserByToken(String token);
+
+    void updateUserInfo(String token, String newUsername, String newPassword);
+
+
 }

@@ -1,9 +1,10 @@
 package com.pc.controller;
 
+import com.pc.pojo.UserAccount;
 import com.pc.result.Result;
 import com.pc.service.CustomUserDetailsService;
+import com.pc.service.LoginService;
 import com.pc.util.JwtTokenUtil;
-import jakarta.annotation.Resource;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
@@ -16,10 +17,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -29,6 +27,8 @@ import java.util.Map;
 @RequestMapping("/api/auth")
 public class AuthController {
 
+    @Autowired
+    private LoginService loginService;
 
      AuthenticationManager authenticationManager;
      JwtTokenUtil jwtTokenUtil;
@@ -76,4 +76,36 @@ public class AuthController {
         @NotBlank
         private String password;
     }
+
+
+
+
+    //新增
+    @PostMapping("/profile")
+    public Result<UserAccount> getUserProfile(@RequestHeader("Authorization") String authHeader) {
+        String token = authHeader.replace("Bearer ", "").trim();
+        UserAccount user = loginService.getUserByToken(token);
+        return Result.success(user);
+    }
+
+    //修改用户名和密码
+    @PostMapping("/update")
+    public Result<String> updateUserInfo(
+            @RequestHeader("Authorization") String authHeader,
+            @RequestBody @Valid UpdateUserRequest request) {
+
+        String token = authHeader.replace("Bearer ", "").trim();
+        loginService.updateUserInfo(token, request.getUsername(), request.getPassword());
+        return Result.success("修改成功");
+    }
+
+    @Data
+    public static class UpdateUserRequest {
+        @NotBlank(message = "新用户名不能为空")
+        private String username;
+
+        @NotBlank(message = "新密码不能为空")
+        private String password;
+    }
+
 }

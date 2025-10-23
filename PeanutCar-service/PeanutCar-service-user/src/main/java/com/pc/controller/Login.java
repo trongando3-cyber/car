@@ -3,7 +3,6 @@ package com.pc.controller;
 import com.pc.pojo.UserAccount;
 import com.pc.result.Result;
 import com.pc.service.LoginService;
-import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +13,6 @@ public class Login {
 
     @Autowired
     private LoginService loginService;
-
 
     @PreAuthorize("hasAnyAuthority('user:delete')")
     @DeleteMapping ("/delete/{userId}")

@@ -1,6 +1,5 @@
 package com.pc.result;
 
-//import cn.cjc.ymcc.enums.CommonErrorCode;
 import com.pc.contants.GlobalConstants;
 import lombok.Data;
 
