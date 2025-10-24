@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.pc.mapper.UserAccountMapper">
+
+    <!-- 根据用户名查询 -->
+    <select id="selectByUsername" parameterType="string" resultType="com.pc.pojo.UserAccount">
+        SELECT * FROM user_account WHERE username = #{username}
+    </select>
+
+    <!-- 根据用户ID查询 -->
+    <select id="selectByUserId" parameterType="long" resultType="com.pc.pojo.UserAccount">
+        SELECT * FROM user_account WHERE user_id = #{userId}
+    </select>
+
+    <!-- 删除用户 -->
+    <delete id="delete" parameterType="long">
+        DELETE FROM user_account WHERE user_id = #{userId}
+    </delete>
+
+    <!-- 注册用户 -->
+    <insert id="register" parameterType="com.pc.pojo.UserAccount" useGeneratedKeys="true" keyProperty="userId" keyColumn="user_id">
+        INSERT INTO user_account (username, password, phone, status, type)
+        VALUES (#{username}, #{password}, #{phone}, #{status}, #{type})
+    </insert>
+
+    <!-- 插入用户角色关系 -->
+    <insert id="insertUserRole">
+        INSERT INTO user_role_rel(user_id, role_id)
+        VALUES (#{userId}, #{i})
+    </insert>
+
+
+
+    <!--新增-->
+    <select id="findByUsername" parameterType="string" resultType="com.pc.pojo.UserAccount">
+        SELECT user_id, username, phone, status, create_time, update_time, type
+        FROM user_account
+        WHERE username = #{username}
+    </select>
+
+    <update id="updateUserInfo">
+        UPDATE user_account
+        SET username = #{username},
+            password = #{password},
+            update_time = NOW()
+        WHERE user_id = #{userId}
+    </update>
+
+</mapper>

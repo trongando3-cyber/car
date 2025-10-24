@@ -1,5 +1,6 @@
 package com.pc.controller;
 
+import com.pc.dto.UpdateUserRequest;
 import com.pc.pojo.UserAccount;
 import com.pc.result.Result;
 import com.pc.service.CustomUserDetailsService;
@@ -81,9 +82,12 @@ public class AuthController {
 
 
     //新增
-    @PostMapping("/profile")
+    @PostMapping("/query")
     public Result<UserAccount> getUserProfile(@RequestHeader("Authorization") String authHeader) {
         String token = authHeader.replace("Bearer ", "").trim();
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return Result.error("无效的token");
+        }
         UserAccount user = loginService.getUserByToken(token);
         return Result.success(user);
     }
@@ -95,17 +99,10 @@ public class AuthController {
             @RequestBody @Valid UpdateUserRequest request) {
 
         String token = authHeader.replace("Bearer ", "").trim();
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return Result.error("无效的token");
+        }
         loginService.updateUserInfo(token, request.getUsername(), request.getPassword());
         return Result.success("修改成功");
     }
-
-    @Data
-    public static class UpdateUserRequest {
-        @NotBlank(message = "新用户名不能为空")
-        private String username;
-
-        @NotBlank(message = "新密码不能为空")
-        private String password;
-    }
-
 }

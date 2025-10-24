@@ -1,6 +1,7 @@
 package com.pc.service.impl;
 
 import com.pc.api.UserServiceAPI;
+import com.pc.domain.UserAccount;
 import com.pc.domain.UserProfile;
 import com.pc.dto.UpdateUserRequest;
 import com.pc.mapper.UserProfileMapper;

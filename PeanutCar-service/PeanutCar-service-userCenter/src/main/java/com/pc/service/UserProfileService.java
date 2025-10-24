@@ -1,5 +1,6 @@
 package com.pc.service;
 
+import com.pc.domain.UserAccount;
 import com.pc.domain.UserProfile;
 
 public interface UserProfileService {
@@ -9,5 +10,6 @@ public interface UserProfileService {
 
     //查询用户资料
     UserProfile getUserProfileByUsername(String username);
+
 
 }

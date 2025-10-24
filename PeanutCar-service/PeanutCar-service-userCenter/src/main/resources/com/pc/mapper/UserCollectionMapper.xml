@@ -11,4 +11,10 @@
         ORDER BY create_time DESC
     </select>
 
+    <!-- 取消收藏 -->
+    <delete id="deleteCollection" parameterType="map">
+        DELETE FROM user_collection
+        WHERE user_id = #{userId} AND car_id = #{carId}
+    </delete>
+
 </mapper>

@@ -2,7 +2,6 @@ package com.pc.controller;
 
 import com.pc.api.UserServiceAPI;
 import com.pc.domain.UserProfile;
-import com.pc.dto.UpdateUserRequest;
 import com.pc.service.UserProfileService;
 import com.pc.util.JwtTokenUtil;
 import jakarta.servlet.http.HttpServletRequest;

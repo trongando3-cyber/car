@@ -4,10 +4,7 @@ import com.pc.domain.UserCollection;
 import com.pc.service.UserCollectionService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -33,5 +30,23 @@ public class UserCollectionController {
         }
 
         return collections;
+    }
+
+    // 取消收藏
+    @PostMapping("/remove")
+    public Object removeCollection(HttpServletRequest request, @RequestParam Long carId) {
+        String userIdHeader = request.getHeader("userId");
+        if (userIdHeader == null || userIdHeader.isEmpty()) {
+            return "请先登录后再取消收藏";
+        }
+
+        Long userId = Long.valueOf(userIdHeader);
+        boolean success = userCollectionService.removeCollection(userId, carId);
+
+        if (success) {
+            return "取消收藏成功";
+        } else {
+            return "取消收藏失败，可能未收藏该内容";
+        }
     }
 }

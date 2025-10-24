@@ -1,6 +1,7 @@
 package com.pc.contants;
 
 public class Validation {
+
     public static final String PHONE_PATTERN = "^1[3-9]\\d{9}$";
 
     //redis相关==========================

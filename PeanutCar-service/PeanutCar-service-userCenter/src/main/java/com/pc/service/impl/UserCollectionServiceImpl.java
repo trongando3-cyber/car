@@ -18,4 +18,10 @@ public class UserCollectionServiceImpl implements UserCollectionService {
     public List<UserCollection> getUserCollections(Long userId) {
         return userCollectionMapper.selectByUserId(userId);
     }
+
+    @Override
+    public boolean removeCollection(Long userId, Long carId) {
+        int rows = userCollectionMapper.deleteCollection(userId, carId);
+        return rows > 0;
+    }
 }

@@ -58,6 +58,4 @@ public class JSONResult {
     public static JSONResult error(GlobalConstants globalConstants){
         return error(globalConstants.getMessage(),globalConstants.getCode());
     }
-
-
 }

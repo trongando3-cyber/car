@@ -11,4 +11,7 @@ public interface UserCollectionMapper {
 
     // 查询某用户的所有收藏
     List<UserCollection> selectByUserId(@Param("userId") Long userId);
+
+    // 取消收藏
+    int deleteCollection(@Param("userId") Long userId, @Param("carId") Long carId);
 }
